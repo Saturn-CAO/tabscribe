@@ -1,0 +1,45 @@
+:root {
+  --accent: #2e6be6;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(46, 107, 230, 0.12);
+  --accent-soft-2: rgba(46, 107, 230, 0.2);
+
+  --page-bg: #ffffff;
+  --page-fg: #16181b;
+  --page-fg-soft: rgba(22, 24, 27, 0.6);
+  --page-fg-faint: rgba(22, 24, 27, 0.4);
+  --card-bg: #ffffff;
+  --card-bg-2: #f6f7f9;
+  --border: rgba(128, 128, 128, 0.22);
+  --border-strong: rgba(128, 128, 128, 0.38);
+  --danger: #d64545;
+  --ok: #1f9d63;
+
+  --radius-pill: 999px;
+  --radius-card: 12px;
+  --radius-pop: 14px;
+  --radius-btn: 10px;
+
+  --ui-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* 侧边栏字幕区（由 React 内联变量覆盖） */
+  --ts-bg: #111111;
+  --ts-fg: #ffffff;
+  --ts-font-size: 24px;
+  --ts-font: 'TabScribePixel', 'PingFang SC', 'Microsoft YaHei', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #111315;
+    --page-fg: #f2f3f5;
+    --page-fg-soft: rgba(242, 243, 245, 0.62);
+    --page-fg-faint: rgba(242, 243, 245, 0.4);
+    --card-bg: #181a1d;
+    --card-bg-2: #1f2226;
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.24);
+  }
+}

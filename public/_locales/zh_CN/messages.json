@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "TabScribe · 标签页语音转文字",
+    "description": "Extension name shown in the browser and the store listing."
+  },
+  "extensionDescription": {
+    "message": "只抓单个标签页的声音，在浏览器内或云端流式转成文字；默认原声照常播放，可一键静音但转写继续。",
+    "description": "Short description shown in the browser and the store listing."
+  }
+}

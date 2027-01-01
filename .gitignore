@@ -1,0 +1,40 @@
+# 依赖
+node_modules/
+
+# WorkBuddy 内部工作记录与画布（含本地路径，勿公开）
+.workbuddy/
+*.miora
+
+# 图片搜索临时下载目录
+searched-images/
+
+# 本地打包的 release 产物（发布到 GitHub Releases，不入库）
+release/
+
+# 测试产物
+tests/.e2e-dist/
+tests/.e2e-profile/
+tests/.ui-profile/
+tests/*-result.json
+tests/shots/
+tests/.cloud-dist/
+tests/.cloud-profile/
+tests/.summary-dist/
+tests/.summary-profile/
+tests/.probe-sidepanel-profile/
+tests/.probe-*
+
+# 日志与 TypeScript 增量缓存
+*.log
+*.tsbuildinfo
+
+# 环境变量与密钥（防误提交）
+.env
+.env.*
+*.pem
+
+# 系统 / 编辑器临时文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

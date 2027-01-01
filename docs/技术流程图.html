@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TabScribe 技术流程图</title>
+<style>
+:root{
+  --paper:#f2eee4; --card:#fcfaf4; --ink:#17202b; --ink-2:#39445a; --muted:#67707e;
+  --line:#d9d2c2; --line-2:#c3baa6;
+  --blue:#2456c8;   --blue-bg:#e9effc;   --blue-bd:#b9cbf2;
+  --teal:#0c877c;   --teal-bg:#e1f3ef;   --teal-bd:#a3d9cf;
+  --violet:#6539cc; --violet-bg:#eee9fb; --violet-bd:#c9b9f0;
+  --amber:#b9660a;  --amber-bg:#fbf0dd;  --amber-bd:#ebcf9e;
+  --slate:#566173;  --slate-bg:#eceef2;  --slate-bd:#c6cdd8;
+  --rose:#bf2b49;   --rose-bg:#fbe7eb;   --rose-bd:#eeb3c0;
+  --mono:"Cascadia Code","JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:84px;}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.65;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(23,32,43,.07) 1px,transparent 1.2px);
+  background-size:22px 22px;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:1280px;margin:0 auto;padding:0 24px 90px;}
+code{
+  font-family:var(--mono);font-size:.9em;background:rgba(23,32,43,.065);
+  border:1px solid rgba(23,32,43,.07);border-radius:5px;padding:1px 5px;color:#1d2838;
+  white-space:nowrap;
+}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 26px;}
+.hero-top{display:flex;align-items:center;gap:12px;}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--muted);}
+.ver{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink-2);
+  border:1px solid var(--line-2);border-radius:999px;padding:2px 10px;background:var(--card);}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em;margin:14px 0 12px;font-weight:800;}
+.lede{max-width:960px;margin:0 0 18px;font-size:15px;color:var(--ink-2);}
+.lede strong{color:var(--ink);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.chip{font-family:var(--mono);font-size:11.2px;color:var(--ink-2);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:4px 12px;display:inline-flex;align-items:center;gap:7px;}
+.chip.key{font-family:var(--sans);font-size:12px;font-weight:600;}
+.chip i{width:9px;height:9px;border-radius:3px;display:inline-block;}
+
+/* ---------- toc ---------- */
+.toc{position:sticky;top:10px;z-index:30;display:flex;gap:2px;overflow-x:auto;margin:6px 0 8px;
+  padding:7px 9px;background:rgba(252,250,244,.9);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 30px -24px rgba(23,32,43,.5);}
+.toc a{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;
+  color:var(--ink-2);text-decoration:none;font-size:12.6px;font-weight:600;white-space:nowrap;}
+.toc a b{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--muted);}
+.toc a:hover{background:var(--blue-bg);color:var(--blue);}
+.toc a:hover b{color:var(--blue);}
+
+/* ---------- sections ---------- */
+section{margin-top:54px;}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;}
+.sec-no{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--c);line-height:1;
+  border:1.5px solid currentColor;border-radius:9px;padding:6px 7px;margin-top:5px;background:var(--card);}
+.sec-head h2{margin:0;font-size:clamp(20px,2.4vw,25px);line-height:1.28;letter-spacing:-.01em;}
+.sec-sub{margin:6px 0 0;color:var(--muted);font-size:13px;max-width:920px;}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
+  box-shadow:inset 0 1px 0 #fff,0 26px 50px -40px rgba(23,32,43,.55);}
+.panel + .panel{margin-top:12px;}
+.caption{margin:12px 0 0;font-size:12px;color:var(--muted);}
+.caption b{color:var(--ink-2);}
+
+/* ---------- svg diagram base ---------- */
+.svgwrap{overflow-x:auto;}
+.diagram{display:block;width:100%;min-width:980px;height:auto;}
+.dg text{font-family:var(--sans);}
+.dg .t{font-size:14.6px;font-weight:700;fill:var(--ink);}
+.dg .t2{font-size:13.2px;font-weight:700;fill:var(--ink);}
+.dg .t3{font-size:12.4px;font-weight:700;fill:var(--ink);}
+.dg .sub{font-size:11.4px;fill:var(--muted);}
+.dg .li{font-size:12.1px;fill:#2b3547;}
+.dg .lis{font-size:11.3px;fill:#2b3547;}
+.dg .code{font-family:var(--mono);font-size:10.8px;fill:#2b3547;}
+.dg .mini{font-size:10.6px;fill:var(--muted);}
+.dg .arc-label{font-size:11.6px;font-weight:600;fill:#2f3a4c;}
+.bx{stroke-width:1.2;}
+.bx-blue{fill:#e9effc;stroke:#b9cbf2;}
+.bx-teal{fill:#e1f3ef;stroke:#a3d9cf;}
+.bx-violet{fill:#eee9fb;stroke:#c9b9f0;}
+.bx-amber{fill:#fbf0dd;stroke:#ebcf9e;}
+.bx-slate{fill:#eef0f4;stroke:#c6cdd8;}
+.bx-rose{fill:#fbe7eb;stroke:#eeb3c0;}
+.bx-white{fill:#ffffff;stroke:#d9d2c2;}
+.b-dot{font-family:var(--mono);font-size:10.6px;font-weight:700;fill:#fff;text-anchor:middle;}
+
+/* ---------- legend ---------- */
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin-top:14px;
+  padding-top:14px;border-top:1px dashed var(--line);}
+.lg{display:flex;gap:10px;align-items:flex-start;font-size:12.3px;color:var(--ink-2);line-height:1.6;}
+.lg .num{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--c,#39445a);color:#fff;
+  font:700 10.5px/20px var(--mono);text-align:center;margin-top:1px;}
+.lg.dash .num{background:transparent;border:1.5px dashed var(--slate);color:var(--slate);line-height:18px;}
+.lg.dash{gap:8px;}
+.lg b{color:var(--ink);}
+
+/* ---------- flow stages ---------- */
+.flow{display:flex;flex-direction:column;}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;
+  box-shadow:inset 0 1px 0 #fff,0 26px 50px -42px rgba(23,32,43,.55);}
+.stage-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px;}
+.stage-n{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:var(--c);color:#fff;
+  font:700 13.5px/32px var(--mono);text-align:center;}
+.stage-ttl h3{margin:0;font-size:17px;line-height:1.3;letter-spacing:-.005em;}
+.stage-ttl p{margin:2px 0 0;font-size:12px;color:var(--muted);}
+.stage-tag{margin-left:auto;font-family:var(--mono);font-size:10.4px;font-weight:700;letter-spacing:.02em;
+  color:var(--c);background:var(--cbg);border:1px solid var(--cbd);padding:3px 10px;border-radius:999px;white-space:nowrap;}
+.stage-link{width:30px;height:28px;margin:3px 0 3px 30px;position:relative;flex:0 0 auto;}
+.stage-link::before{content:"";position:absolute;left:13px;top:0;bottom:9px;border-left:2px dotted var(--line-2);}
+.stage-link::after{content:"";position:absolute;left:8px;bottom:2px;width:9px;height:9px;
+  border-right:2px solid var(--line-2);border-bottom:2px solid var(--line-2);transform:rotate(45deg);}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px 0;}
+.node{flex:0 1 auto;max-width:318px;min-width:150px;background:#fff;border:1px solid var(--line);
+  border-left:3px solid var(--c);border-radius:10px;padding:8px 12px 9px;display:flex;flex-direction:column;gap:3px;}
+.n-k{font-size:12.6px;font-weight:700;line-height:1.45;color:var(--ink);}
+.n-k code{font-size:11.4px;background:var(--cbg);border-color:var(--cbd);color:var(--c);}
+.n-v{font-size:11.3px;line-height:1.55;color:var(--muted);}
+.n-v code{font-size:10.6px;white-space:normal;word-break:break-word;}
+.arr{flex:0 0 auto;align-self:center;padding:0 6px;color:var(--c);font-weight:800;font-size:14px;opacity:.6;}
+.stage-note{margin:11px 0 0;font-size:11.8px;color:var(--muted);}
+.branches{margin-top:12px;display:flex;flex-direction:column;gap:10px;}
+.branch{border:1px solid var(--cbd);background:var(--cbg);border-radius:12px;padding:11px 12px 12px;}
+.branch-h{display:flex;align-items:center;gap:8px;font-size:12.2px;font-weight:700;color:var(--c);margin-bottom:9px;}
+.branch-h i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block;}
+.branch .node{border-color:var(--cbd);border-left-color:var(--c);}
+.branch .n-k code{background:rgba(255,255,255,.7);}
+
+/* ---------- lanes ---------- */
+.subblock{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 14px 16px;}
+.subblock.violet{border-color:var(--violet-bd);background:#faf8ff;}
+.subblock-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:11px;}
+.subblock-h b{font-size:13.4px;}
+.subblock-h span{font-size:11.8px;color:var(--muted);}
+.lanes{display:flex;flex-direction:column;gap:12px;margin-top:12px;}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;
+  border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;}
+.lane-tag{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:9px;background:var(--cbg);
+  border-left:3px solid var(--c);}
+.lane-tag b{font-family:var(--mono);font-size:12.6px;color:var(--c);}
+.lane-tag span{font-size:10.6px;color:var(--muted);line-height:1.4;}
+.lane .node{border-left-color:var(--c);}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px;}
+table{border-collapse:collapse;width:100%;min-width:780px;}
+th{font-size:11.4px;text-align:left;padding:9px 12px;background:#f1ede2;color:var(--ink-2);
+  border-bottom:1px solid var(--line);white-space:nowrap;letter-spacing:.02em;}
+td{padding:8px 12px;border-bottom:1px solid #ece6d8;font-size:12.3px;vertical-align:top;color:#2b3547;}
+tr:last-child td{border-bottom:none;}
+tr.hl td{background:#f6f2ff;}
+tr.grp td{padding:6px 12px;font-size:11.4px;font-weight:700;letter-spacing:.02em;background:var(--blue-bg);color:var(--blue);border-bottom:1px solid var(--blue-bd);}
+td code{white-space:normal;word-break:break-word;font-size:10.9px;}
+td.mono{font-family:var(--mono);font-size:11.4px;white-space:nowrap;}
+.dir{font-family:var(--mono);font-size:10.4px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;display:inline-block;}
+.d-blue{background:var(--blue-bg);color:var(--blue);}
+.d-teal{background:var(--teal-bg);color:var(--teal);}
+.d-violet{background:var(--violet-bg);color:var(--violet);}
+.d-amber{background:var(--amber-bg);color:var(--amber);}
+.d-slate{background:var(--slate-bg);color:var(--slate);}
+.tbl-note{margin:10px 0 0;font-size:11.8px;color:var(--muted);}
+
+/* ---------- grids/cards ---------- */
+.errcards,.providers,.iso,.store-grid{display:grid;gap:10px;margin-top:12px;}
+.errcards{grid-template-columns:repeat(4,minmax(0,1fr));}
+.ecard{background:#fff;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:10px 12px;}
+.ecard b{font-family:var(--mono);font-size:11.2px;color:var(--c);display:block;}
+.ecard span{font-size:11.4px;color:var(--muted);line-height:1.5;display:block;margin-top:3px;}
+.block-h{display:flex;align-items:baseline;gap:10px;margin:18px 0 0;font-size:13px;font-weight:700;}
+.block-h span{font-size:11.6px;color:var(--muted);font-weight:400;}
+.providers{grid-template-columns:repeat(3,minmax(0,1fr));}
+.prov{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.prov b{font-size:12.6px;display:block;}
+.prov code{font-size:10.4px;display:inline-block;margin-top:4px;white-space:normal;word-break:break-all;}
+.prov span{display:block;font-size:11.2px;color:var(--muted);margin-top:4px;}
+.iso{grid-template-columns:repeat(2,minmax(0,1fr));}
+.iso-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+.iso-card .in{font-family:var(--mono);font-size:10.6px;font-weight:700;color:var(--blue);letter-spacing:.04em;}
+.iso-card h4{margin:3px 0 4px;font-size:13.6px;}
+.iso-card p{margin:0;font-size:12px;color:var(--muted);line-height:1.6;}
+.store-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+.store-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:13px 15px;}
+.store-card.wide{grid-column:1 / -1;}
+.store-card h4{margin:0 0 6px;font-family:var(--mono);font-size:12.6px;color:var(--c);}
+.store-card p{margin:0;font-size:12.2px;color:var(--ink-2);line-height:1.7;}
+.store-card p + p{margin-top:5px;}
+.store-card .muted{color:var(--muted);font-size:11.6px;}
+
+/* ---------- build ---------- */
+.build-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:12px;margin-top:12px;}
+pre{margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.75;overflow-x:auto;}
+pre.tree{background:#171d27;color:#d5dbe6;border-radius:12px;padding:15px 17px;}
+pre.tree .c{color:#8d9bb0;}
+pre.tree .h{color:#8fb4ff;font-weight:700;}
+pre.cmd{background:#f1ede2;color:#2b3547;border:1px solid var(--line);border-radius:12px;padding:15px 17px;}
+pre.cmd .p{color:var(--teal);font-weight:700;}
+pre.cmd .c{color:#8a8474;}
+
+/* ---------- footer ---------- */
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:11.8px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+
+@media (max-width:960px){
+  .legend,.iso,.store-grid,.providers{grid-template-columns:1fr;}
+  .errcards{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .build-grid{grid-template-columns:1fr;}
+  .lane{grid-template-columns:1fr;}
+  .stage-tag{margin-left:0;}
+}
+@media print{
+  body{background:#fff;}
+  .toc{display:none;}
+  .panel,.stage,.subblock,.lane,.iso-card,.store-card{box-shadow:none;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-top">
+      <span class="kicker">TECHNICAL FLOW · MANIFEST V3 EXTENSION</span>
+      <span class="ver">v0.1.1</span>
+    </div>
+    <h1>TabScribe 技术流程图</h1>
+    <p class="lede">从<strong>点击图标</strong>到<strong>文字落盘</strong>：只采单个标签页的声音，经 <code>tabCapture</code> → Offscreen → AudioWorklet → 识别 Worker（本地 sherpa-onnx WASM 或云端 OpenAI 兼容接口）→ 侧边栏字幕与 TXT / Markdown 导出的完整技术链路。</p>
+    <div class="chips">
+      <span class="chip">Chrome / Edge 138+</span>
+      <span class="chip">Manifest V3</span>
+      <span class="chip">Vite 5 · React 18 · TypeScript</span>
+      <span class="chip">sherpa-onnx v2.0.4 WASM</span>
+      <span class="chip">MIT License</span>
+    </div>
+    <div class="chips" style="margin-top:10px">
+      <span class="chip key"><i style="background:var(--blue)"></i>控制 / 调度</span>
+      <span class="chip key"><i style="background:var(--teal)"></i>音频采集</span>
+      <span class="chip key"><i style="background:var(--violet)"></i>本地识别</span>
+      <span class="chip key"><i style="background:var(--amber)"></i>云端 / 网络</span>
+      <span class="chip key"><i style="background:var(--slate)"></i>存储 / 构建</span>
+      <span class="chip key"><i style="background:var(--rose)"></i>生命周期 / 停止</span>
+    </div>
+  </header>
+
+  <!-- ================= TOC ================= -->
+  <nav class="toc" aria-label="目录">
+    <a href="#s01"><b>01</b>系统总览</a>
+    <a href="#s02"><b>02</b>音频双路径</a>
+    <a href="#s03"><b>03</b>端到端主链路</a>
+    <a href="#s04"><b>04</b>本地识别流水线</a>
+    <a href="#s05"><b>05</b>云端识别流水线</a>
+    <a href="#s06"><b>06</b>消息总线</a>
+    <a href="#s07"><b>07</b>会话状态 · 多会话隔离</a>
+    <a href="#s08"><b>08</b>存储与数据落点</a>
+    <a href="#s09"><b>09</b>构建与产物</a>
+  </nav>
+
+  <!-- ================= 01 系统总览 ================= -->
+  <section id="s01" style="--c:var(--blue)">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <div>
+        <h2>系统总览：控制面 / 数据面 / 识别层</h2>
+        <p class="sec-sub">无本地服务、无 content script、无页面注入。所有能力都在扩展页面与浏览器 API 内完成：Service Worker 只做权限、路由与生命周期（<b>不碰音频</b>），采集与识别只发生在 Offscreen 文档，配置唯一来源是 <code>chrome.storage.local</code>。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="svgwrap">
+        <svg class="diagram dg" viewBox="0 0 1240 640" role="img" aria-label="TabScribe 系统总览架构图">
+          <defs>
+            <marker id="m1-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#3a4658"/></marker>
+            <marker id="m1-slate" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7b8596"/></marker>
+          </defs>
+
+          <!-- arc ③④ -->
+          <path d="M756 64 V48 Q756 32 740 32 H164 Q150 32 150 48 V60" fill="none" stroke="#3a4658" stroke-width="1.6" marker-start="url(#m1-ink)" marker-end="url(#m1-ink)"/>
+          <text x="392" y="21" text-anchor="middle" class="arc-label">广播（带 sessionId，按会话过滤）　·　直连消息（旁路 SW）</text>
+
+          <!-- main arrows -->
+          <path d="M264 132 H329" fill="none" stroke="#3a4658" stroke-width="1.6" marker-start="url(#m1-ink)" marker-end="url(#m1-ink)"/>
+          <path d="M560 180 H625" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m1-ink)"/>
+          <path d="M916 124 H996" fill="none" stroke="#3a4658" stroke-width="1.6" marker-start="url(#m1-ink)" marker-end="url(#m1-ink)"/>
+          <path d="M1108 184 V200" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m1-ink)"/>
+
+          <!-- dashed storage arrows -->
+          <path d="M446 440 V467" fill="none" stroke="#8a93a3" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#m1-slate)"/>
+          <path d="M234 440 V555" fill="none" stroke="#8a93a3" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#m1-slate)"/>
+          <path d="M1000 290 H978 V504 H996" fill="none" stroke="#8a93a3" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#m1-slate)"/>
+
+          <!-- ===== Side Panel ===== -->
+          <rect x="24" y="64" width="240" height="260" rx="14" class="bx bx-blue"/>
+          <rect x="40" y="82" width="4" height="16" rx="2" fill="#2456c8"/>
+          <text x="52" y="96" class="t">Side Panel · 侧边栏</text>
+          <text x="40" y="117" class="sub">每标签页独立面板 · 绑定 tabId</text>
+          <line x1="40" y1="130" x2="248" y2="130" stroke="#c6d3f2"/>
+          <text x="40" y="154" class="li">电源键：开始 / 停止会话</text>
+          <text x="40" y="177" class="li">字幕：partial 临时行 + final 追加</text>
+          <text x="40" y="200" class="li">静音键：playback.set 不断流</text>
+          <text x="40" y="223" class="li">后端菜单：本地 4 / 云端 3</text>
+          <text x="40" y="246" class="li">自动保存（4s 节流）· 导出</text>
+          <text x="40" y="269" class="li">挂载：session.query + snapshot</text>
+
+          <!-- ===== Onboarding / Options ===== -->
+          <rect x="24" y="348" width="132" height="92" rx="12" class="bx bx-blue"/>
+          <text x="38" y="374" class="t2">Onboarding</text>
+          <text x="38" y="393" class="lis">首次安装 5 步引导</text>
+          <text x="38" y="409" class="lis">写配置 · 触发下载</text>
+
+          <rect x="168" y="348" width="132" height="92" rx="12" class="bx bx-blue"/>
+          <text x="182" y="374" class="t2">Options</text>
+          <text x="182" y="393" class="lis">7 组设置 · 模型管理</text>
+          <text x="182" y="409" class="lis">云端 Key · 诊断</text>
+
+          <!-- ===== Service Worker ===== -->
+          <rect x="332" y="64" width="228" height="376" rx="14" class="bx bx-blue"/>
+          <rect x="348" y="82" width="4" height="16" rx="2" fill="#2456c8"/>
+          <text x="360" y="96" class="t">Service Worker</text>
+          <text x="348" y="116" class="sub">控制面 · 不碰音频</text>
+          <line x1="348" y1="128" x2="544" y2="128" stroke="#c6d3f2"/>
+          <text x="348" y="152" class="li">点图标 → action.onClicked</text>
+          <text x="348" y="175" class="li">同步 setOptions + open</text>
+          <text x="348" y="198" class="li">tabCapture.getMediaStreamId</text>
+          <text x="348" y="221" class="li">ensureDocument / 空闲关闭</text>
+          <text x="348" y="244" class="li">会话表：本地 ≤3 · 总计 ≤5</text>
+          <text x="348" y="267" class="li">加锁冻结配置 · 预留 fileBase</text>
+          <text x="348" y="290" class="li">updateSettings 串行写入</text>
+          <text x="348" y="313" class="li">onInstalled / onStartup 初始化</text>
+          <text x="348" y="336" class="li">panel.closed → 350ms 判活跃</text>
+          <text x="348" y="359" class="li">onRemoved / 跳转 → 停会话</text>
+          <line x1="348" y1="378" x2="544" y2="378" stroke="#c6d3f2" stroke-dasharray="4 4"/>
+          <text x="348" y="404" class="sub">只做路由与生命周期</text>
+
+          <!-- ===== Offscreen ===== -->
+          <rect x="628" y="64" width="288" height="376" rx="14" class="bx bx-teal"/>
+          <rect x="644" y="82" width="4" height="16" rx="2" fill="#0c877c"/>
+          <text x="656" y="96" class="t">Offscreen 文档</text>
+          <text x="644" y="116" class="sub">数据面 · 全进程唯一 · 每会话一套资源</text>
+          <line x1="644" y1="128" x2="900" y2="128" stroke="#b8ded6"/>
+          <text x="644" y="152" class="li">getUserMedia：tab 音频流（streamId）</text>
+          <text x="644" y="175" class="li">Map&lt;sessionId, ActiveSession&gt;</text>
+          <text x="644" y="198" class="li">AudioContext（设备采样率，每会话一个）</text>
+          <text x="644" y="221" class="li">→ GainNode(1/0) → destination 原声</text>
+          <text x="644" y="244" class="li">→ AudioWorkletNode：2048 帧 Float32</text>
+          <text x="644" y="267" class="li">PCM 帧 postMessage(transfer) → Worker</text>
+          <text x="644" y="290" class="li">flush ≤6s → stop → 断节点 / 关 ctx</text>
+          <text x="644" y="313" class="li">广播 transcript.* / status / progress</text>
+          <text x="644" y="336" class="li">快照：lines · partial · playOriginal</text>
+          <text x="644" y="359" class="li">playback.set：只切该会话 gain</text>
+          <text x="644" y="382" class="li">pagehide：兜底释放全部会话</text>
+
+          <!-- ===== ASR Worker ===== -->
+          <rect x="1000" y="64" width="216" height="120" rx="14" class="bx bx-violet"/>
+          <rect x="1016" y="82" width="4" height="16" rx="2" fill="#6539cc"/>
+          <text x="1028" y="96" class="t">ASR Worker</text>
+          <text x="1016" y="116" class="sub">每会话 1 个 classic Worker</text>
+          <line x1="1016" y1="126" x2="1200" y2="126" stroke="#d6ccf3"/>
+          <text x="1016" y="143" class="code">offscreen/asr.worker.js</text>
+          <text x="1016" y="160" class="code">providerId 前缀分派</text>
+          <text x="1016" y="176" class="code">IIFE 单文件 · importScripts</text>
+
+          <!-- local -->
+          <rect x="1000" y="204" width="216" height="112" rx="14" class="bx bx-violet"/>
+          <text x="1016" y="230" class="t2">本地 · sherpa-onnx WASM</text>
+          <text x="1016" y="251" class="lis">OPFS 权重 → importScripts</text>
+          <text x="1016" y="268" class="lis">Silero VAD · 16 kHz 准流式</text>
+          <text x="1016" y="285" class="lis">4 模型 · SenseVoice 默认</text>
+          <text x="1016" y="330" class="mini">或 · 云端后端（互斥，按 providerId 分派）</text>
+
+          <!-- cloud -->
+          <rect x="1000" y="336" width="216" height="104" rx="14" class="bx bx-amber"/>
+          <text x="1016" y="362" class="t2">云端 · OpenAI 兼容</text>
+          <text x="1016" y="382" class="lis">能量切句 → WAV 16 kHz</text>
+          <text x="1016" y="399" class="lis" style="font-family:var(--mono);font-size:10.4px">POST /audio/transcriptions</text>
+          <text x="1016" y="416" class="lis">串行上传 · 仅产出 final</text>
+
+          <!-- ===== storage row ===== -->
+          <rect x="332" y="472" width="228" height="64" rx="12" class="bx bx-slate"/>
+          <text x="348" y="497" class="code" style="font-weight:700">chrome.storage.session</text>
+          <text x="348" y="516" class="lis">tabscribe.sessions · panelTabs</text>
+
+          <rect x="1000" y="472" width="216" height="64" rx="12" class="bx bx-slate"/>
+          <text x="1016" y="497" class="t3">OPFS 模型库</text>
+          <text x="1016" y="516" class="code" style="font-size:10px">tabscribe-models/&lt;id&gt;/&lt;ver&gt;/</text>
+
+          <rect x="24" y="560" width="1192" height="56" rx="12" class="bx bx-slate"/>
+          <text x="44" y="585" class="t2">chrome.storage.local · 唯一配置源</text>
+          <text x="44" y="602" class="sub">页面间不互传参数，靠 storage.onChanged 同步</text>
+          <text x="400" y="584" class="code" style="font-size:10.6px">provider · language · mode · playOriginal · save{mode,dir} · cloud{apiKey,baseUrl,model} · appearance · models · onboardingDone</text>
+          <text x="400" y="601" class="mini">另：诊断键 tabscribe.lastError（只保留最近一次错误）</text>
+
+          <!-- ===== labels ===== -->
+          <text x="454" y="460" class="mini">读写会话表</text>
+          <text x="244" y="510" class="mini">读写配置</text>
+          <text x="966" y="400" text-anchor="middle" transform="rotate(-90 966 400)" class="mini">权重读写（OPFS）</text>
+
+          <!-- ===== badges ===== -->
+          <circle cx="646" cy="32" r="10" fill="#0c877c" stroke="#fcfaf4" stroke-width="2"/><text x="646" y="36" class="b-dot">3</text>
+          <circle cx="676" cy="32" r="10" fill="#2456c8" stroke="#fcfaf4" stroke-width="2"/><text x="676" y="36" class="b-dot">4</text>
+          <circle cx="296" cy="132" r="10" fill="#2456c8" stroke="#fcfaf4" stroke-width="2"/><text x="296" y="136" class="b-dot">1</text>
+          <circle cx="594" cy="180" r="10" fill="#2456c8" stroke="#fcfaf4" stroke-width="2"/><text x="594" y="184" class="b-dot">2</text>
+          <circle cx="958" cy="124" r="10" fill="#6539cc" stroke="#fcfaf4" stroke-width="2"/><text x="958" y="128" class="b-dot">5</text>
+        </svg>
+      </div>
+
+      <div class="legend">
+        <div class="lg" style="--c:var(--blue)"><span class="num">1</span><div><b>Side Panel ⇄ Service Worker</b>：<code>session.start</code> · <code>session.stop</code> · <code>session.query</code> · <code>panel.closed</code> · <code>settings.patch</code>；回包 <code>{ ok, sessionId, fileBase }</code> / <code>{ ok, settings }</code></div></div>
+        <div class="lg" style="--c:var(--blue)"><span class="num">2</span><div><b>SW → Offscreen</b>：<code>offscreen.start</code>（<code>sessionId, streamId, tabId, tabTitle, tabUrl?, settings</code>）· <code>offscreen.stop</code>（<code>sessionId</code>）</div></div>
+        <div class="lg" style="--c:var(--teal)"><span class="num">3</span><div><b>Offscreen → Side Panel 广播</b>：<code>transcript.partial</code> <code>transcript.final</code> <code>session.status</code> <code>model.progress</code> <code>adapter.error</code> <code>audio.silent</code> <code>session.ended</code>（全部带 <code>sessionId</code>，侧边栏只认本会话）</div></div>
+        <div class="lg" style="--c:var(--blue)"><span class="num">4</span><div><b>Side Panel → Offscreen 直连</b>：<code>playback.set</code>（切该会话 gain）· <code>transcript.snapshot</code>（回填 <code>lines / partial / playOriginal</code>）</div></div>
+        <div class="lg" style="--c:var(--violet)"><span class="num">5</span><div><b>Offscreen ⇄ ASR Worker</b>：下行 <code>init</code> · <code>audio{pcm(transfer), sampleRate}</code> · <code>flush</code> · <code>stop</code>；上行 <code>partial</code> · <code>final</code> · <code>status</code> · <code>progress</code> · <code>model-ready</code> · <code>flushed</code> · <code>error</code></div></div>
+        <div class="lg dash"><span class="num">~</span><div><b>虚线 = 存储</b>：<code>storage.session</code> 会话表（SW 读写）· OPFS 模型权重（本地分支读写）· <code>storage.local</code> 配置（页面读写 + <code>storage.onChanged</code> 同步）</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 音频双路径 ================= -->
+  <section id="s02" style="--c:var(--teal)">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <div>
+        <h2>音频双路径：播放与识别互不影响</h2>
+        <p class="sec-sub">采集完全发生在 Offscreen 文档内。同一个 <code>MediaStreamSource</code> 分出两条并行支路：<b>播放路</b>按设备采样率直通扬声器，<b>识别路</b>经 AudioWorklet 抽帧送去重采样与识别。切换静音只动播放路的 <code>GainNode.gain</code>，识别路照常收帧。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="svgwrap">
+        <svg class="diagram dg" viewBox="0 0 1240 350" role="img" aria-label="音频双路径示意图">
+          <defs>
+            <marker id="m2-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#3a4658"/></marker>
+            <marker id="m2-teal" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0c877c"/></marker>
+            <marker id="m2-blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2456c8"/></marker>
+          </defs>
+
+          <!-- arrows -->
+          <path d="M184 170 H218" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m2-ink)"/>
+          <path d="M400 170 H440" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m2-ink)"/>
+          <path d="M640 170 H676" fill="none" stroke="#3a4658" stroke-width="1.6"/>
+          <path d="M676 84 V252" fill="none" stroke="#3a4658" stroke-width="1.6"/>
+          <path d="M676 84 H706" fill="none" stroke="#2456c8" stroke-width="1.6" marker-end="url(#m2-blue)"/>
+          <path d="M676 252 H706" fill="none" stroke="#0c877c" stroke-width="1.6" marker-end="url(#m2-teal)"/>
+          <path d="M968 84 H996" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m2-ink)"/>
+          <path d="M968 252 H996" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m2-ink)"/>
+
+          <!-- tab audio -->
+          <rect x="24" y="120" width="160" height="100" rx="12" class="bx bx-slate"/>
+          <text x="40" y="148" class="t">标签页音频</text>
+          <text x="40" y="169" class="lis">audio / video 标签</text>
+          <text x="40" y="186" class="lis">只采当前标签页</text>
+          <text x="40" y="203" class="lis">不碰麦克风 / 系统声</text>
+
+          <!-- getUserMedia -->
+          <rect x="222" y="120" width="178" height="100" rx="12" class="bx bx-teal"/>
+          <text x="238" y="147" class="t2">getUserMedia</text>
+          <text x="238" y="167" class="code" style="font-size:10.2px">chromeMediaSource:'tab'</text>
+          <text x="238" y="184" class="code" style="font-size:10.2px">chromeMediaSourceId</text>
+          <text x="238" y="202" class="lis">→ MediaStream</text>
+
+          <!-- source -->
+          <rect x="444" y="120" width="196" height="100" rx="12" class="bx bx-teal"/>
+          <text x="460" y="147" class="t2">MediaStreamSource</text>
+          <text x="460" y="167" class="lis">AudioContext · 设备采样率</text>
+          <text x="460" y="184" class="lis">MediaStream → 分流两路</text>
+          <text x="460" y="201" class="lis">每会话独立 ctx</text>
+
+          <!-- playback -->
+          <rect x="710" y="36" width="258" height="96" rx="12" class="bx bx-blue"/>
+          <text x="726" y="62" class="t2">播放路径 · 原声旁路</text>
+          <text x="726" y="84" class="code">GainNode：gain = 1 / 0</text>
+          <text x="726" y="102" class="lis">→ ctx.destination（扬声器）</text>
+          <text x="726" y="119" class="lis">不经过重采样 / VAD / Worker</text>
+
+          <!-- speaker -->
+          <rect x="1000" y="58" width="216" height="52" rx="12" class="bx bx-blue"/>
+          <text x="1016" y="80" class="t3">扬声器输出</text>
+          <text x="1016" y="97" class="sub">原声照常播放，识别不影响</text>
+
+          <!-- mute callout -->
+          <rect x="710" y="142" width="506" height="46" rx="10" fill="#fbe7eb" stroke="#eeb3c0"/>
+          <circle cx="728" cy="165" r="4" fill="#bf2b49"/>
+          <text x="740" y="161" class="lis" style="fill:#8f1f37;font-weight:700">静音：playback.set{ sessionId, playOriginal }</text>
+          <text x="740" y="178" class="lis" style="fill:#8f1f37">→ 仅目标会话 GainNode.gain 切 0 / 1，不断流、不写全局设置</text>
+
+          <!-- worklet path -->
+          <rect x="710" y="200" width="258" height="104" rx="12" class="bx bx-teal"/>
+          <text x="726" y="226" class="t2">识别路径 · AudioWorklet</text>
+          <text x="726" y="246" class="code">pcm-worklet.js · 2048 帧 / 次</text>
+          <text x="726" y="264" class="lis">单声道 Float32 + sampleRate</text>
+          <text x="726" y="281" class="lis">（设备采样率，不在此重采样）</text>
+          <text x="726" y="297" class="lis">port.onmessage → 主线程转发</text>
+
+          <!-- asr worker -->
+          <rect x="1000" y="200" width="216" height="104" rx="12" class="bx bx-violet"/>
+          <text x="1016" y="226" class="t2">ASR Worker</text>
+          <text x="1016" y="246" class="code" style="font-size:10px">postMessage(pcm, [pcm.buffer])</text>
+          <text x="1016" y="264" class="lis">零拷贝 transfer</text>
+          <text x="1016" y="281" class="lis">StreamingResampler 线性插值</text>
+          <text x="1016" y="297" class="lis">→ 16 kHz → VAD / 切句</text>
+
+          <!-- footnote -->
+          <text x="24" y="334" class="sub">两条路径共用同一个 MediaStreamSource，互不阻塞；Worklet 节点另接一路静音输出到 destination，仅用于让音频图持续拉取它。</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 端到端主链路 ================= -->
+  <section id="s03" style="--c:var(--rose)">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <div>
+        <h2>端到端技术流：五个阶段</h2>
+        <p class="sec-sub">一次「开始 → 出字 → 停止」的完整主链路。每个阶段内的节点按从左到右阅读；阶段 ③ 在识别 Worker 内按 <code>providerId</code> 分叉为本地 / 云端两条互斥分支。</p>
+      </div>
+    </div>
+
+    <div class="flow">
+
+      <!-- ① -->
+      <article class="stage" style="--c:var(--blue);--cbg:var(--blue-bg);--cbd:var(--blue-bd)">
+        <header class="stage-h">
+          <span class="stage-n">1</span>
+          <div class="stage-ttl"><h3>手势与启动</h3><p>点击图标 → 专属侧边栏 → 电源键 → Service Worker 加锁受理</p></div>
+          <span class="stage-tag">Side Panel · Service Worker</span>
+        </header>
+        <div class="chain">
+          <div class="node"><span class="n-k">点击扩展图标</span><span class="n-v"><code>action.onClicked</code> 在用户手势栈内同步执行</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">打开该 tab 专属侧边栏</span><span class="n-v"><code>setOptions({tabId, enabled:true})</code> + <code>sidePanel.open({tabId})</code>；Edge 159 走 <code>windowId</code> 兼容分支后再钉回 tab</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">点击电源键（开始）</span><span class="n-v">手势链内先试 <code>tabCapture.getMediaStreamId({targetTabId})</code>，失败则不带 streamId 交给 SW 重试</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">session.start</span><span class="n-v">Side Panel → SW：<code>{ tabId, streamId?, tabTitle, tabUrl }</code></span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">SW 按 tab 加锁受理</span><span class="n-v">停同 tab 旧会话 → <code>getCapturedTabs</code> 查残留采集 → 上限检查（本地 ≤3 / 总 ≤5）→ 补取 streamId</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">冻结配置 · 登记会话</span><span class="n-v">生成 <code>sessionId</code>；固化 mode / language / providerId / kind；预留不重复 <code>fileBase</code>；写 <code>storage.session['tabscribe.sessions']</code></span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">ensureDocument → offscreen.start</span><span class="n-v">创建 Offscreen 文档并投递 <code>{ sessionId, streamId, tabId, settings }</code></span></div>
+        </div>
+        <p class="stage-note">失败返回可读错误码：<code>LOCAL_SESSION_LIMIT</code> · <code>SESSION_LIMIT</code> · <code>TAB_ALREADY_CAPTURED</code> · <code>TAB_CAPTURE_FAILED</code>。</p>
+      </article>
+
+      <div class="stage-link" aria-hidden="true"></div>
+
+      <!-- ② -->
+      <article class="stage" style="--c:var(--teal);--cbg:var(--teal-bg);--cbd:var(--teal-bd)">
+        <header class="stage-h">
+          <span class="stage-n">2</span>
+          <div class="stage-ttl"><h3>采集与分发</h3><p>Offscreen 内建立 tab 音频流，同一音源分出播放 / 识别两条路</p></div>
+          <span class="stage-tag">Offscreen · AudioWorklet</span>
+        </header>
+        <div class="chain">
+          <div class="node"><span class="n-k">getUserMedia（Offscreen）</span><span class="n-v">constraints：<code>chromeMediaSource:'tab'</code> + streamId → <code>MediaStream</code>；只采该标签页，不碰系统声 / 麦克风</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">AudioContext（设备采样率）</span><span class="n-v">每会话独立：<code>MediaStreamSource</code> 分两路，播放与识别互不阻塞</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">播放路：GainNode → destination</span><span class="n-v">原声直通扬声器；<code>gain = 1 / 0</code> 由 <code>playback.set</code> 即时切换</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">识别路：AudioWorkletNode</span><span class="n-v"><code>pcm-worklet.js</code> 每次 2048 帧单声道 Float32 + sampleRate，经 <code>port.onmessage</code> 回主线程</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">postMessage(pcm, [pcm.buffer])</span><span class="n-v">零拷贝 transfer 给本会话的 ASR Worker</span></div>
+        </div>
+        <p class="stage-note">两条支路并行：静音只动播放路 gain，识别路照常收帧；<code>pagehide</code> 时兜底释放全部会话。</p>
+      </article>
+
+      <div class="stage-link" aria-hidden="true"></div>
+
+      <!-- ③ -->
+      <article class="stage" style="--c:var(--violet);--cbg:var(--violet-bg);--cbd:var(--violet-bd)">
+        <header class="stage-h">
+          <span class="stage-n">3</span>
+          <div class="stage-ttl"><h3>识别（Worker 内 · 本地 / 云端分叉）</h3><p>每个会话一个 classic Worker；按 providerId 前缀分派到本地引擎或云端上传</p></div>
+          <span class="stage-tag">ASR Worker · 本地 / 云端</span>
+        </header>
+        <div class="chain">
+          <div class="node" style="max-width:520px"><span class="n-k">init：按 providerId 分派</span><span class="n-v"><code>cloud.*</code> → 云端上传路径；其余 → 加载本地引擎（每个会话独立 Worker，各载一份 WASM 权重，因此本地并发上限 3）</span></div>
+        </div>
+
+        <div class="branches">
+          <div class="branch" style="--c:var(--violet);--cbg:var(--violet-bg);--cbd:var(--violet-bd)">
+            <div class="branch-h"><i></i>本地分支 · sherpa-onnx WASM（离线，音频不出本机）</div>
+            <div class="chain">
+              <div class="node"><span class="n-k">校验 / 下载权重 → OPFS</span><span class="n-v">按 <code>models/catalog.json</code>：缺失则从 hf-mirror / huggingface / ModelScope 下载，写入 <code>tabscribe-models/&lt;id&gt;/&lt;version&gt;/</code>，进度回传 <code>model.progress</code></span></div>
+              <span class="arr">→</span>
+              <div class="node"><span class="n-k">importScripts 加载引擎</span><span class="n-v">把权重拼成 <code>.data</code> Blob URL → 专用胶水 <code>engine-&lt;providerId&gt;.js</code> + sherpa WASM + 内置 <code>silero_vad.onnx</code></span></div>
+              <span class="arr">→</span>
+              <div class="node"><span class="n-k">重采样 16 kHz → 喂 VAD</span><span class="n-v"><code>StreamingResampler</code> 线性插值；每 1600 样本（100 ms）喂 <code>vadStream</code>；加载期到达的 PCM 先缓存，ready 后回放</span></div>
+              <span class="arr">→</span>
+              <div class="node"><span class="n-k">partial / final 双通道</span><span class="n-v">句内：当前整段重解码 → partial（节流 280 / 420 / 650 ms 起）；句末或自适应收句：整段解码 → final</span></div>
+            </div>
+          </div>
+          <div class="branch" style="--c:var(--amber);--cbg:var(--amber-bg);--cbd:var(--amber-bd)">
+            <div class="branch-h"><i></i>云端分支 · OpenAI 兼容 <code>/audio/transcriptions</code></div>
+            <div class="chain">
+              <div class="node"><span class="n-k">能量切句（按档位）</span><span class="n-v">100 ms 帧 RMS ≥ speechRms 记语音；静音 ≥ silenceCutMs 或语音 ≥ maxSegmentMs 收段（0.5/12 s · 0.8/20 s · 1.4/28 s）</span></div>
+              <span class="arr">→</span>
+              <div class="node"><span class="n-k">编码 WAV 16 kHz</span><span class="n-v">16-bit PCM 单声道、44 字节头；段长 ≥ 0.2 s 才入队</span></div>
+              <span class="arr">→</span>
+              <div class="node"><span class="n-k">串行上传队列</span><span class="n-v"><code>cloudQueue</code> + <code>pumpCloud</code> 一次只发一段；<code>FormData</code>（file=audio.wav · model · language?）→ <code>POST /audio/transcriptions</code>，Bearer Key，30 s 超时</span></div>
+              <span class="arr">→</span>
+              <div class="node"><span class="n-k">只出 final</span><span class="n-v">解析 <code>{ text }</code> → 清空 partial → final；停止时 <code>flush</code> 等队列排空</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="stage-link" aria-hidden="true"></div>
+
+      <!-- ④ -->
+      <article class="stage" style="--c:var(--teal);--cbg:var(--teal-bg);--cbd:var(--teal-bd)">
+        <header class="stage-h">
+          <span class="stage-n">4</span>
+          <div class="stage-ttl"><h3>回传与上屏</h3><p>Worker → Offscreen → runtime 广播 → 侧边栏过滤 → 字幕 / 自动保存 / 导出</p></div>
+          <span class="stage-tag">Offscreen → Side Panel</span>
+        </header>
+        <div class="chain">
+          <div class="node"><span class="n-k">Worker → Offscreen</span><span class="n-v">上报 <code>partial</code> / <code>final</code> / <code>status</code> / <code>progress</code> / <code>error</code> / <code>flushed</code> / <code>model-ready</code></span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">维护快照并广播</span><span class="n-v">按 <code>sessionId</code> 累积 <code>lines</code> + <code>partial</code>；经 <code>chrome.runtime.sendMessage</code> 广播，无接收方时吞错</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">Side Panel 过滤 sessionId</span><span class="n-v">只认本标签页会话：<code>partial</code> 替换临时行，<code>final</code> 追加一条定稿；其他会话消息丢弃</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">自动保存（默认关闭）</span><span class="n-v">用会话冻结的 save 配置，4 s 节流写 <code>下载/转写/转写-{标题}-{日期}.txt|.md</code>（默认无时间戳，会话启动时冻结是否带时间戳；<code>fileBase</code> 防重名）</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">复制 / 导出</span><span class="n-v">单行 · 全文 · TXT / Markdown；诊断只留最近一次错误 <code>tabscribe.lastError</code></span></div>
+        </div>
+      </article>
+
+      <div class="stage-link" aria-hidden="true"></div>
+
+      <!-- ⑤ -->
+      <article class="stage" style="--c:var(--rose);--cbg:var(--rose-bg);--cbd:var(--rose-bd)">
+        <header class="stage-h">
+          <span class="stage-n">5</span>
+          <div class="stage-ttl"><h3>静音 · 停止 · 回收</h3><p>静音不断流；停止按 sessionId 精确回收；无会话时关闭 Offscreen</p></div>
+          <span class="stage-tag">生命周期 · 资源释放</span>
+        </header>
+        <div class="chain">
+          <div class="node"><span class="n-k">静音 / 恢复（不中断）</span><span class="n-v"><code>playback.set{ sessionId, playOriginal }</code> → 只切该会话 <code>GainNode.gain</code> 1 ↔ 0；转写继续，不写全局设置</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">停止会话</span><span class="n-v"><code>session.stop{ sessionId }</code> → SW 移出会话表 → 下发 <code>offscreen.stop</code></span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">Worker flush → stop</span><span class="n-v">本地：切出残段定稿；云端：等上传队列排空（≤6 s）→ 终止 Worker</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">释放资源 · 广播结束</span><span class="n-v">断节点 → <code>track.stop()</code> → <code>ctx.close()</code> → 广播 <code>session.status idle</code> + <code>session.ended</code></span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">面板关闭 / 标签页离开</span><span class="n-v"><code>pagehide</code> → <code>panel.closed{ tabId }</code>；350 ms 后该 tab 仍活跃才停；标签关闭 / 跳转同样停对应会话；无剩余会话 → SW 关闭 Offscreen</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= 04 本地识别流水线 ================= -->
+  <section id="s04" style="--c:var(--violet)">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <div>
+        <h2>本地识别流水线：Silero VAD + 整段重解码（准流式）</h2>
+        <p class="sec-sub">不是逐字真流式，而是「VAD 切句 + 句内整段重解码」：句内反复整段解码出 <code>partial</code> 做实时预览，句末（或自适应收句）整段解码出 <code>final</code> 定稿。所有参数由所选模式档位（<code>core/asr/modes.ts</code> 的 <code>MODE_PROFILES</code>）决定。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="subblock violet">
+        <div class="subblock-h"><b>① 进入 Worker：重采样与分块</b><span>设备采样率 Float32 帧 → 16 kHz → 100 ms 块</span></div>
+        <div class="chain" style="--c:var(--violet);--cbg:var(--violet-bg);--cbd:var(--violet-bd)">
+          <div class="node"><span class="n-k">audio 帧到达</span><span class="n-v"><code>{ pcm: Float32Array, sampleRate }</code>（transfer）；加载期先入队缓存，ready 后 drain</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">StreamingResampler</span><span class="n-v">线性插值到 16 kHz（<code>reset(sampleRate, 16000)</code>），跨帧保持连续</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">累积 → 1600 样本成块</span><span class="n-v">每 100 ms 调 <code>vadStream.acceptWaveform</code> 喂给 Silero VAD</span></div>
+        </div>
+      </div>
+
+      <div class="lanes">
+        <div class="lane" style="--c:var(--violet);--cbg:var(--violet-bg);--cbd:var(--violet-bd)">
+          <div class="lane-tag"><b>partial</b><span>临时字幕 · 替换当前行</span></div>
+          <div class="chain">
+            <div class="node"><span class="n-k">当前 VAD 段整段重解码</span><span class="n-v">取 <code>vad.currentSegment()</code> 的全部样本，<b>不截断尾部</b> → 连续说话时字幕只增不减</span></div>
+            <span class="arr">→</span>
+            <div class="node"><span class="n-k">节流</span><span class="n-v">下次解码 ≥ <code>max(minIntervalMs, 上次解码耗时 × intervalFactor)</code>；样本不足 100 ms 不出预览</span></div>
+            <span class="arr">→</span>
+            <div class="node"><span class="n-k">post partial</span><span class="n-v">替换当前临时行</span></div>
+          </div>
+        </div>
+
+        <div class="lane" style="--c:var(--blue);--cbg:var(--blue-bg);--cbd:var(--blue-bd)">
+          <div class="lane-tag"><b>final</b><span>定稿字幕 · 追加一条</span></div>
+          <div class="chain">
+            <div class="node" style="max-width:360px"><span class="n-k">出队条件（三者其一）</span><span class="n-v">① VAD 句末：静音 ≥ <code>minSilence</code>；② 自适应收句：段超过 <code>afterSec</code> 后 armed，遇 ≥ <code>silenceSec</code> 短静音 → <code>vad.flush</code> 出队并 reset；③ 会话 <code>flush</code> 或 120 s 极端安全上限</span></div>
+            <span class="arr">→</span>
+            <div class="node"><span class="n-k">整段解码</span><span class="n-v"><code>finalizeSegment</code> → <code>decodeSamples</code>：<code>OfflineRecognizer</code> 对整段句末重识别</span></div>
+            <span class="arr">→</span>
+            <div class="node"><span class="n-k">post final</span><span class="n-v">追加一条定稿，清空当前临时行</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="block-h">② Worker 启动：模型加载（本地分支）<span>每个会话一个 Worker，各自加载一份权重</span></p>
+      <div class="subblock violet" style="margin-top:10px">
+        <div class="chain" style="--c:var(--violet);--cbg:var(--violet-bg);--cbd:var(--violet-bd)">
+          <div class="node"><span class="n-k">init（providerId, settings）</span><span class="n-v">读取 <code>models/catalog.json</code> 中该模型的 version 与文件清单</span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">OPFS 校验 / 下载</span><span class="n-v">逐文件比对；缺失则按 URL 列表下载（hf-mirror → huggingface / ModelScope），写入 OPFS，进度 → <code>progress</code></span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">拼 Blob URL + importScripts</span><span class="n-v">权重映射为 <code>.data</code> 资源 → 加载 <code>sherpa-onnx-vad.js</code> 与 <code>engine-&lt;providerId&gt;.js</code></span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">createVad + OfflineRecognizer</span><span class="n-v">按模型族（SenseVoice / Paraformer / Whisper）拼 <code>modelConfig</code>；上报 <code>status ready</code></span></div>
+          <span class="arr">→</span>
+          <div class="node"><span class="n-k">drain 缓存帧</span><span class="n-v">回放加载期间积压的 PCM，进入识别循环</span></div>
+        </div>
+      </div>
+
+      <p class="block-h">③ 三档模式参数（<code>MODE_PROFILES</code>）<span>极速出字最快 · 均衡默认 · 准确长句上下文</span></p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模式</th>
+              <th>VAD 断句（threshold / minSilence）</th>
+              <th>自适应收句（超 afterSec 遇 silenceSec 停顿）</th>
+              <th>partial 预览（起 / × 解码耗时）</th>
+              <th>云端能量切句（静音 / 最长段）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">fast · 极速</td>
+              <td>0.55 / 0.45 s</td>
+              <td>超 4 s 遇 ≥0.2 s 停顿</td>
+              <td>280 ms / ×1.2</td>
+              <td>0.5 s / 12 s</td>
+            </tr>
+            <tr class="hl">
+              <td class="mono">balanced · 均衡（默认）</td>
+              <td>0.50 / 0.8 s</td>
+              <td>超 6 s 遇 ≥0.3 s 停顿</td>
+              <td>420 ms / ×1.4</td>
+              <td>0.8 s / 20 s</td>
+            </tr>
+            <tr>
+              <td class="mono">accurate · 准确</td>
+              <td>0.45 / 1.4 s</td>
+              <td>超 12 s 遇 ≥0.4 s 停顿</td>
+              <td>650 ms / ×1.6</td>
+              <td>1.4 s / 28 s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">说明：<code>maxSpeechSec</code> 恒为 120 s，仅作极端无停顿场景的安全上限，正常靠自适应收句在停顿处定稿；准确档刻意降频 partial，把 CPU 留给整段重识别；云端不使用 Silero VAD，按档位做能量切句（见 §05）。</p>
+    </div>
+  </section>
+
+  <!-- ================= 05 云端识别流水线 ================= -->
+  <section id="s05" style="--c:var(--amber)">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <div>
+        <h2>云端识别流水线：能量切句 → WAV → 串行上传</h2>
+        <p class="sec-sub">云端是<b>分段文件上传</b>而非云端流式：Worker 不加载模型，直接把 16 kHz 音频按能量切成小段编码为 WAV，经 <code>fetch</code> 直连用户所选厂商的 OpenAI 兼容接口。音频和 Key 都不经过任何第三方服务器。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="chain" style="--c:var(--amber);--cbg:var(--amber-bg);--cbd:var(--amber-bd)">
+        <div class="node"><span class="n-k">PCM 16 kHz 帧（100 ms）</span><span class="n-v">与本地相同的重采样输出，分派到云端路径</span></div>
+        <span class="arr">→</span>
+        <div class="node"><span class="n-k">能量切句</span><span class="n-v">RMS ≥ <code>speechRms</code> 记语音；静音 ≥ <code>silenceCutMs</code> 或语音 ≥ <code>maxSegmentMs</code> 收段；段长 ≥ 0.2 s 才入队</span></div>
+        <span class="arr">→</span>
+        <div class="node"><span class="n-k">编码 WAV</span><span class="n-v"><code>encodeWav16k</code>：16-bit PCM · 单声道 · 16 kHz · 44 字节头</span></div>
+        <span class="arr">→</span>
+        <div class="node"><span class="n-k">入队 cloudQueue</span><span class="n-v"><code>pumpCloud</code> 串行取队：同一时刻只发一段</span></div>
+        <span class="arr">→</span>
+        <div class="node"><span class="n-k">POST /audio/transcriptions</span><span class="n-v"><code>FormData</code>：file=audio.wav · model · language?；<code>Authorization: Bearer &lt;apiKey&gt;</code>；<code>AbortController</code> 30 s 超时</span></div>
+        <span class="arr">→</span>
+        <div class="node"><span class="n-k">解析 → final</span><span class="n-v">取 <code>{ text }</code> → 清空 partial → final；<code>flush</code> 等队列排空</span></div>
+      </div>
+
+      <p class="block-h">错误分级<span>fatal 决定是否结束会话；非致命只跳过当前段并 toast 提示</span></p>
+      <div class="errcards">
+        <div class="ecard" style="--c:var(--rose)"><b>CLOUD_AUTH · 401 / 403</b><span>致命：Key 无效或无权限 → 终止会话并提示</span></div>
+        <div class="ecard" style="--c:var(--rose)"><b>CLOUD_REQUEST · 400 / 404</b><span>致命：接口拒绝（模型名 / 地址 / 参数）→ 终止会话</span></div>
+        <div class="ecard" style="--c:var(--amber)"><b>CLOUD_RATE_LIMIT · 429</b><span>非致命：跳过本段，后续继续</span></div>
+        <div class="ecard" style="--c:var(--amber)"><b>CLOUD_FAILED · 网络 / 超时 / 其他</b><span>非致命：跳过本段并提示</span></div>
+      </div>
+
+      <p class="block-h">三个内置后端<span>Key 存本机 <code>chrome.storage.local.cloud[providerId]</code>，只保存在本机</span></p>
+      <div class="providers">
+        <div class="prov"><b>Groq Whisper</b><code>https://api.groq.com/openai/v1</code><span>默认模型 whisper-large-v3-turbo（可选 whisper-large-v3）；每日免费额度，海外服务</span></div>
+        <div class="prov"><b>硅基流动 SenseVoice</b><code>https://api.siliconflow.cn/v1</code><span>默认模型 FunAudioLLM/SenseVoiceSmall（可选 TeleAI/TeleSpeechASR）；国内直连</span></div>
+        <div class="prov"><b>自定义（OpenAI 兼容）</b><code>任意 Base URL</code><span>自填地址 / 模型名 / Key；端点自动补 <code>/audio/transcriptions</code>；跨域经 optional_host_permissions 按需申请</span></div>
+      </div>
+      <p class="tbl-note">云端只产出 <code>final</code>，没有 <code>partial</code>；网络抖动或 429 时当前段被跳过，不影响后续段。</p>
+    </div>
+  </section>
+
+  <!-- ================= 06 消息总线 ================= -->
+  <section id="s06" style="--c:var(--blue)">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <div>
+        <h2>消息总线：谁和谁说话、说什么</h2>
+        <p class="sec-sub">全部走 <code>chrome.runtime.sendMessage</code>（带 <code>sendResponse</code> 回包或纯广播）。约定：<code>partial</code> 是<b>替换</b>语义（替换当前临时行），<code>final</code> 是<b>追加</b>语义（追加一条定稿）；所有广播都带 <code>sessionId</code>，侧边栏只处理本标签页会话的消息。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th style="width:108px">方向</th><th style="width:196px">消息</th><th>负载 / 语义</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="3">控制面 · Side Panel → Service Worker</td></tr>
+            <tr><td><span class="dir d-blue">SP → SW</span></td><td class="mono">session.start</td><td><code>{ tabId, streamId?, tabTitle?, tabUrl? }</code> → <code>{ ok, sessionId?, fileBase?, error?, errorCode? }</code>；只影响该 tabId 的会话</td></tr>
+            <tr><td><span class="dir d-blue">SP → SW</span></td><td class="mono">session.stop</td><td><code>{ sessionId? }</code>；只停该会话，缺省停全部</td></tr>
+            <tr><td><span class="dir d-blue">SP → SW</span></td><td class="mono">session.query</td><td><code>{ tabId }</code> → <code>{ session, sessions }</code>；面板挂载 / 重建后接续本标签页已有会话</td></tr>
+            <tr><td><span class="dir d-blue">SP → SW</span></td><td class="mono">panel.closed</td><td><code>{ tabId }</code>；<code>pagehide</code> 时发送，SW 等 350 ms 后按「该 tab 是否仍活跃」判定</td></tr>
+            <tr><td><span class="dir d-blue">SP → SW</span></td><td class="mono">settings.patch</td><td><code>{ patch }</code> → <code>{ ok, settings }</code>；SW 串行队列合并写入并返回最新配置</td></tr>
+            <tr class="grp"><td colspan="3">控制面 · Service Worker → Offscreen</td></tr>
+            <tr><td><span class="dir d-blue">SW → OFF</span></td><td class="mono">offscreen.start</td><td><code>{ sessionId, streamId, tabId, tabTitle, tabUrl?, settings }</code></td></tr>
+            <tr><td><span class="dir d-blue">SW → OFF</span></td><td class="mono">offscreen.stop</td><td><code>{ sessionId }</code></td></tr>
+            <tr class="grp"><td colspan="3">广播 · Offscreen → Side Panel（全部带 sessionId）</td></tr>
+            <tr><td><span class="dir d-teal">OFF → SP</span></td><td class="mono">session.status</td><td><code>{ sessionId, state, providerId?, mode?, detail? }</code>；state ∈ idle · starting · loading · ready · running · stopping · error</td></tr>
+            <tr><td><span class="dir d-teal">OFF → SP</span></td><td class="mono">transcript.partial</td><td><code>{ sessionId, text }</code>；替换当前临时行</td></tr>
+            <tr><td><span class="dir d-teal">OFF → SP</span></td><td class="mono">transcript.final</td><td><code>{ sessionId, text }</code>；追加一条定稿</td></tr>
+            <tr><td><span class="dir d-teal">OFF → SP</span></td><td class="mono">model.progress</td><td><code>{ sessionId, providerId, loaded, total }</code>；只更新本会话的下载进度</td></tr>
+            <tr><td><span class="dir d-teal">OFF → SP</span></td><td class="mono">model.installed</td><td><code>{ providerId, version, sizeBytes }</code>；SW 收到后串行写入 <code>settings.models.installed</code></td></tr>
+            <tr><td><span class="dir d-teal">OFF → SP</span></td><td class="mono">adapter.error</td><td><code>{ sessionId, code, message, fatal }</code>；<code>fatal:true</code> 结束会话并出错误卡片，<code>false</code> 仅提示、会话继续</td></tr>
+            <tr><td><span class="dir d-teal">OFF → SP</span></td><td class="mono">audio.silent</td><td><code>{ sessionId, silent }</code>；Worklet RMS 判静音 → 提示「未检测到可采集的声音」</td></tr>
+            <tr><td><span class="dir d-teal">OFF → SP</span></td><td class="mono">session.ended</td><td><code>{ sessionId, reason? }</code>；资源释放完成</td></tr>
+            <tr class="grp"><td colspan="3">直连 · Side Panel → Offscreen（带 sendResponse 回包）</td></tr>
+            <tr><td><span class="dir d-violet">SP → OFF</span></td><td class="mono">playback.set</td><td><code>{ sessionId, playOriginal }</code>；即时切该会话 gain，不断流、不写全局设置</td></tr>
+            <tr><td><span class="dir d-violet">SP → OFF</span></td><td class="mono">transcript.snapshot</td><td>请求 <code>{ sessionId }</code> → 响应 <code>{ lines, partial, playOriginal? }</code>；面板重建后回填字幕与静音状态</td></tr>
+            <tr class="grp"><td colspan="3">Worker 侧 · Offscreen ⇄ ASR Worker（postMessage，带 transfer）</td></tr>
+            <tr><td><span class="dir d-violet">OFF → W</span></td><td class="mono">init / audio / flush / stop</td><td><code>init{ providerId, settings, cloud? }</code> · <code>audio{ pcm, sampleRate }</code>（buffer transfer）· <code>flush</code> · <code>stop</code></td></tr>
+            <tr><td><span class="dir d-violet">W → OFF</span></td><td class="mono">partial / final / status</td><td><code>partial{ text }</code> · <code>final{ text }</code> · <code>status{ state, detail? }</code></td></tr>
+            <tr><td><span class="dir d-violet">W → OFF</span></td><td class="mono">progress / model-ready / flushed / error</td><td>下载进度 · 模型就绪 · flush 完成 · <code>error{ code, message, fatal }</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">注：<code>SP</code> = Side Panel，<code>SW</code> = Service Worker，<code>OFF</code> = Offscreen 文档，<code>W</code> = 识别 Worker。</p>
+    </div>
+  </section>
+
+  <!-- ================= 07 会话状态 & 隔离 ================= -->
+  <section id="s07" style="--c:var(--teal)">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <div>
+        <h2>会话生命周期与多会话隔离</h2>
+        <p class="sec-sub">每次开始生成一个 <code>sessionId</code>，对应一套独立的采集流 / AudioContext / AudioWorklet / 识别 Worker。同一标签页再次开始会先停旧会话；不同标签页的会话互不影响，可同时并行。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="svgwrap" style="display:flex;justify-content:center">
+        <svg class="diagram dg" viewBox="0 0 760 300" style="min-width:640px;max-width:880px" role="img" aria-label="会话状态机">
+          <defs>
+            <marker id="m3-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#3a4658"/></marker>
+          </defs>
+
+          <!-- transitions -->
+          <path d="M22 144 H32" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m3-ink)"/>
+          <path d="M148 144 H212" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m3-ink)"/>
+          <path d="M348 144 H416" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m3-ink)"/>
+          <path d="M480 118 V82" fill="none" stroke="#bf2b49" stroke-width="1.6" marker-end="url(#m3-ink)"/>
+          <path d="M420 52 H92 V114" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m3-ink)"/>
+          <path d="M480 170 V210" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m3-ink)"/>
+          <path d="M420 240 H48 V178" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m3-ink)"/>
+          <path d="M282 170 V188 Q282 196 274 196 H100 Q92 196 92 188 V178" fill="none" stroke="#3a4658" stroke-width="1.6" marker-end="url(#m3-ink)"/>
+
+          <!-- start dot -->
+          <circle cx="14" cy="144" r="5" fill="#3a4658"/>
+
+          <!-- states -->
+          <rect x="420" y="26" width="120" height="52" rx="12" class="bx bx-rose"/>
+          <text x="480" y="57" text-anchor="middle" class="t3" style="font-family:var(--mono)">error</text>
+
+          <rect x="36" y="118" width="112" height="52" rx="12" class="bx bx-slate"/>
+          <text x="92" y="149" text-anchor="middle" class="t3" style="font-family:var(--mono)">idle</text>
+
+          <rect x="216" y="118" width="132" height="52" rx="12" class="bx bx-blue"/>
+          <text x="282" y="149" text-anchor="middle" class="t3" style="font-family:var(--mono)">starting</text>
+
+          <rect x="420" y="118" width="120" height="52" rx="12" class="bx bx-teal"/>
+          <text x="480" y="149" text-anchor="middle" class="t3" style="font-family:var(--mono)">running</text>
+
+          <rect x="420" y="214" width="120" height="52" rx="12" class="bx bx-amber"/>
+          <text x="480" y="245" text-anchor="middle" class="t3" style="font-family:var(--mono)">stopping</text>
+
+          <!-- labels -->
+          <text x="180" y="134" text-anchor="middle" class="mini">点击开始</text>
+          <text x="382" y="134" text-anchor="middle" class="mini">就绪</text>
+          <text x="490" y="102" class="mini" style="fill:#a3243f">致命错误</text>
+          <text x="256" y="43" text-anchor="middle" class="mini">清理完成</text>
+          <text x="490" y="196" class="mini">停止 / 关面板 / 标签关闭 / 跳转</text>
+          <text x="234" y="233" text-anchor="middle" class="mini">资源释放完成</text>
+          <text x="187" y="213" text-anchor="middle" class="mini">失败 / 取消</text>
+        </svg>
+      </div>
+      <p class="caption" style="text-align:center">广播的 <code>session.status.state</code> 细分：<code>starting</code> 期间本地会经历 <code>loading</code>（下载 / 加载模型）→ <code>ready</code> → <code>running</code>；云端 <code>ready</code> 后直接 <code>running</code>。</p>
+
+      <p class="block-h">多会话隔离的六个机制<span>2026-12-31 二轮修订后的实际行为</span></p>
+      <div class="iso">
+        <div class="iso-card"><div class="in">01</div><h4>每会话独立资源</h4><p><code>Map&lt;sessionId, ActiveSession&gt;</code>：各自的 MediaStream / AudioContext / AudioWorklet / 识别 Worker / 字幕快照 / 静音状态，停止只清理自己。</p></div>
+        <div class="iso-card"><div class="in">02</div><h4>并发上限</h4><p>本地模型 ≤ 3 · 总计 ≤ 5。每个本地会话各载一份 WASM 权重、内存成倍增长；超限返回 <code>LOCAL_SESSION_LIMIT</code> / <code>SESSION_LIMIT</code>。</p></div>
+        <div class="iso-card"><div class="in">03</div><h4>配置冻结</h4><p><code>SessionInfo</code> 固化 mode / language / providerId / kind / saveMode / saveDir / fileBase；运行中改全局设置不影响已开会话，只影响空闲面板与新会话。</p></div>
+        <div class="iso-card"><div class="in">04</div><h4>按 sessionId 投递</h4><p>所有广播、<code>model.progress</code>、<code>playback.set</code> 都带 sessionId；侧边栏只处理本标签页会话，B 的进度不会覆盖 A。</p></div>
+        <div class="iso-card"><div class="in">05</div><h4>fileBase 预留</h4><p>启动时在会话表锁内分配不重复的文件名主干（同名追加 <code>-2</code>、<code>-3</code>…），并行会话的自动保存互不覆盖。</p></div>
+        <div class="iso-card"><div class="in">06</div><h4>串行写设置 · 面板绑定</h4><p><code>settings.patch</code> 与 <code>model.installed</code> 由 SW 队列合并写入，避免多面板并发覆盖；面板只在可见时重绑活跃标签页，隐藏面板不抢绑。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 08 存储与数据落点 ================= -->
+  <section id="s08" style="--c:var(--slate)">
+    <div class="sec-head">
+      <span class="sec-no">08</span>
+      <div>
+        <h2>存储与数据落点</h2>
+        <p class="sec-sub">数据默认不落盘：转写记录不保存，只有开启「保存」或手动导出才写文件；不存 IndexedDB 历史库。配置、会话表、模型权重、下载文件分别落在四个不同的存储区。</p>
+      </div>
+    </div>
+
+    <div class="store-grid">
+      <div class="store-card wide" style="--c:var(--slate)">
+        <h4>chrome.storage.local · 唯一配置源（不同步）</h4>
+        <p><code>provider{kind,id}</code> · <code>language</code> · <code>mode</code> · <code>playOriginal</code>（默认 true）· <code>save{mode, dir, filenameTemplate}</code> · <code>appearance{background, font, textColor, fontSize}</code> · <code>gpu.webgpuEnabled</code> · <code>models{installed, enabledBigModels}</code> · <code>cloud[providerId]{apiKey, baseUrl, model}</code> · <code>onboardingDone</code></p>
+        <p class="muted">另存诊断键 <code>tabscribe.lastError</code>（只保留最近一次错误，设置页「诊断」读取与监听）；各页面通过 <code>storage.onChanged</code> 同步，不互传参数。</p>
+      </div>
+      <div class="store-card" style="--c:var(--blue)">
+        <h4>chrome.storage.session · 会话态</h4>
+        <p><code>tabscribe.sessions</code>：<code>sessionId → SessionInfo</code>（tabId / tabTitle / tabUrl / startedAt / providerId / kind / mode / language / fileBase）</p>
+        <p><code>tabscribe.panelTabs</code>：已启用专属面板的标签页 · <code>tabscribe.lastClicked</code>：最近点击记录</p>
+      </div>
+      <div class="store-card" style="--c:var(--violet)">
+        <h4>OPFS · 本地模型库</h4>
+        <p><code>tabscribe-models/&lt;providerId&gt;/&lt;version&gt;/</code>（经 <code>navigator.storage.getDirectory()</code>）存放 <code>.onnx</code> / <code>tokens.txt</code> 等权重。</p>
+        <p class="muted">按需下载，可一键删除并回填已安装列表；扩展包本体不含权重。</p>
+      </div>
+      <div class="store-card" style="--c:var(--teal)">
+        <h4>chrome.downloads · 文字稿落盘</h4>
+        <p><code>下载/转写/转写-{标签页标题}-{日期}.txt|.md</code>，默认<b>无时间戳</b>（可开关，开启后每段行首 <code>[mm:ss]</code>）；手动导出与 4 s 节流自动保存共用同一命名主干。</p>
+      </div>
+      <div class="store-card" style="--c:var(--rose)">
+        <h4>内存（不落盘）</h4>
+        <p>字幕 <code>lines</code> / <code>partial</code> 只活在 Offscreen 与侧边栏内存；停止会话即回收，无历史库、无遥测。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 09 构建与产物 ================= -->
+  <section id="s09" style="--c:var(--slate)">
+    <div class="sec-head">
+      <span class="sec-no">09</span>
+      <div>
+        <h2>构建流水线与产物</h2>
+        <p class="sec-sub">Vite 5 原生多入口 + 第二份配置单独打 classic Worker（IIFE）；静态资源与 WASM 专用胶水由 <code>scripts/</code> 补齐，一次 <code>npm run build</code> 产出可直接「加载已解压的扩展程序」的 <code>dist/</code>。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="chain" style="--c:var(--slate);--cbg:var(--slate-bg);--cbd:var(--slate-bd)">
+        <div class="node"><span class="n-k">vite build</span><span class="n-v"><code>vite.config.ts</code>：5 入口 sidepanel / onboarding / options / offscreen / service-worker → <code>dist/</code>，assets 带 hash</span></div>
+        <span class="arr">→</span>
+        <div class="node"><span class="n-k">vite build --config vite.worker.config.ts</span><span class="n-v"><code>asr.worker.ts</code> → <code>offscreen/asr.worker.js</code>：IIFE 单文件，classic worker 供 <code>importScripts</code> 加载引擎胶水</span></div>
+        <span class="arr">→</span>
+        <div class="node"><span class="n-k">node scripts/copy-static.mjs</span><span class="n-v">manifest.json / _locales / icons / fonts / catalog.json / pcm-worklet.js / wasm（含 silero_vad.onnx）</span></div>
+        <span class="arr">→</span>
+        <div class="node"><span class="n-k">node scripts/gen-wasm-glue.mjs</span><span class="n-v">生成 <code>engine-&lt;providerId&gt;.js</code> × 4 专用胶水（SenseVoice / Paraformer / Whisper-tiny / Whisper-base）</span></div>
+      </div>
+
+      <div class="build-grid">
+        <pre class="tree"><span class="h">dist/</span>
+├─ manifest.json                   <span class="c"># MV3 · minimum_chrome_version 138</span>
+├─ background/service-worker.js    <span class="c"># 控制面 · module SW</span>
+├─ sidepanel/ · onboarding/ · options/ · offscreen/index.html
+├─ assets/*.js · *.css             <span class="c"># 页面脚本与样式（带 hash）</span>
+├─ offscreen/asr.worker.js         <span class="c"># 识别 Worker · classic IIFE</span>
+├─ audio/pcm-worklet.js            <span class="c"># AudioWorklet 采集块</span>
+├─ models/catalog.json             <span class="c"># 4 个本地模型元数据（不含权重）</span>
+├─ wasm/sherpa/                    <span class="c"># WASM 引擎 + silero_vad.onnx + engine-local.*.js × 4</span>
+├─ fonts/ · icons/ · _locales/</pre>
+        <pre class="cmd"><span class="c"># 构建与校验</span>
+<span class="p">$</span> npm run build        <span class="c"># 主构建 + Worker + 静态拷贝 + 胶水</span>
+<span class="p">$</span> npm run typecheck    <span class="c"># tsc --noEmit（strict）</span>
+
+<span class="c"># 自动化测试（Playwright 内置 Chromium，无头）</span>
+<span class="p">$</span> npm run test:ui      <span class="c"># 引导页 / 设置页冒烟</span>
+<span class="p">$</span> npm run test:engine  <span class="c"># 真实下载模型 → 出字（默认 SenseVoice）</span>
+<span class="p">$</span> npm run test:mode    <span class="c"># 三档模式切句断言</span>
+<span class="p">$</span> npm run test:cloud   <span class="c"># 本地模拟 OpenAI 兼容服务</span>
+<span class="p">$</span> npm run e2e          <span class="c"># 采集打桩 → 出字 → 静音 → 保存 → 多标签并行</span>
+<span class="p">$</span> npm test             <span class="c"># typecheck + 以上全部</span></pre>
+      </div>
+      <p class="tbl-note">测试在 <code>tabCapture</code> 的采集边界打桩；真实 Chrome / Edge 的完整人工走查清单见 <code>docs/05-工程注意点与风险.md</code>。</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>依据仓库源码（<code>src/</code>）与 <code>docs/01–06</code> 整理 · 图中消息名、超时与参数均可在对应模块核对</span>
+    <span>TabScribe v0.1.1 · Chrome / Edge 138+ · Manifest V3 · MIT</span>
+  </footer>
+</div>
+</body>
+</html>

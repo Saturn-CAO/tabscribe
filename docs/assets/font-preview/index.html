@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素字体对比 · TabScribe 侧边栏预览</title>
+<style>
+  @font-face {
+    font-family: "FusionPixel12";
+    src: url("fonts/fusion-pixel-12px-zh_hans.woff2") format("woff2");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "ArkPixel12";
+    src: url("fonts/ark-pixel-12px-zh_hans.woff2") format("woff2");
+    font-display: swap;
+  }
+  :root {
+    --page-bg: #f3f4f6;
+    --card-bg: #ffffff;
+    --ink: #16181b;
+    --muted: #6b7280;
+    --line: rgba(0, 0, 0, .10);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 28px 48px;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: .2px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  .col-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #e8eefc;
+    color: #2e6be6;
+  }
+  .tag.gray { background: #eceef1; color: #5b6470; }
+  .col-note { font-size: 12px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
+
+  /* 模拟侧边栏字幕区 */
+  .panel {
+    background: #111111;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 22px 20px 26px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .12);
+  }
+  .panel .bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .pill {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #1f1f1f;
+    color: #d7d7d7;
+    border: 1px solid #2c2c2c;
+  }
+  .panel .text { line-height: 1.55; letter-spacing: .3px; }
+  .fusion { font-family: "FusionPixel12", "Microsoft YaHei", sans-serif; font-size: 24px; }
+  .ark { font-family: "ArkPixel12", "Microsoft YaHei", sans-serif; font-size: 24px; }
+  .sys { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 20px; line-height: 1.6; }
+  .small { font-size: 12px; line-height: 1.7; }
+  .dim { opacity: .45; }
+
+  .section-title { font-size: 16px; margin: 34px 0 12px; }
+  .ref {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+  }
+  .ref img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .ref p { margin: 0 0 8px; font-size: 13px; line-height: 1.65; color: #333; }
+  .warn { color: #b45309; }
+  .footnote { font-size: 12px; color: var(--muted); margin-top: 18px; line-height: 1.7; }
+  code { background: #e9ebef; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .ref { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <h1>像素字体对比 · 侧边栏字幕区预览</h1>
+  <div class="sub">同一段文本、黑底白字、12px 像素字体的 2 倍渲染（24px）。实际产品默认字号 24px。</div>
+
+  <div class="grid">
+    <div>
+      <div class="col-title">缝合像素字体 <span class="tag">推荐 · OFL 1.1</span></div>
+      <div class="col-note">Fusion Pixel 12px · 比例模式 · zh_hans，woff2 约 680 KB</div>
+      <div class="panel">
+        <div class="bar"><span class="pill">自动检测</span><span class="pill">本地 · SenseVoice</span></div>
+        <div class="text fusion">
+          今天我们来聊一聊，怎么把浏览器标签页里的声音，实时转成文字。<br>
+          iPhone 16 Pro 开不了机，C 口可能一直停在 20V。<br>
+          <span class="dim">支持中英文混排，比如 AI、API、Wi-Fi 6。</span>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:12px; min-height:0; padding:16px 18px;">
+        <div class="text fusion small">12px 原始大小：今天我们来聊一聊，怎么把浏览器标签页里的声音，实时转成文字。iPhone 16 Pro，20V。</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="col-title">方舟像素字体 <span class="tag">OFL 1.1</span></div>
+      <div class="col-note">Ark Pixel 12px · 比例模式 · zh_hans，woff2 约 553 KB；官方提示仍缺部分字符</div>
+      <div class="panel">
+        <div class="bar"><span class="pill">自动检测</span><span class="pill">本地 · SenseVoice</span></div>
+        <div class="text ark">
+          今天我们来聊一聊，怎么把浏览器标签页里的声音，实时转成文字。<br>
+          iPhone 16 Pro 开不了机，C 口可能一直停在 20V。<br>
+          <span class="dim">支持中英文混排，比如 AI、API、Wi-Fi 6。</span>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:12px; min-height:0; padding:16px 18px;">
+        <div class="text ark small">12px 原始大小：今天我们来聊一聊，怎么把浏览器标签页里的声音，实时转成文字。iPhone 16 Pro，20V。</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="col-title">系统黑体 <span class="tag gray">对照</span></div>
+      <div class="col-note">Microsoft YaHei 20px，无需打包，任何字都有</div>
+      <div class="panel">
+        <div class="bar"><span class="pill">自动检测</span><span class="pill">本地 · SenseVoice</span></div>
+        <div class="text sys">
+          今天我们来聊一聊，怎么把浏览器标签页里的声音，实时转成文字。<br>
+          iPhone 16 Pro 开不了机，C 口可能一直停在 20V。<br>
+          <span class="dim">支持中英文混排，比如 AI、API、Wi-Fi 6。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">参考：Zpix（最像素）官方样张</h2>
+  <div class="ref">
+    <img src="zpix-preview.png" alt="Zpix 官方预览">
+    <div>
+      <p><strong>样式：</strong>经典 12px 点阵，中文笔画较粗、复古感强，观感接近老式字幕。</p>
+      <p class="warn"><strong>授权不适合本项目：</strong>个人 / 教育免费，<strong>商业产品需付费授权</strong>（单个商业产品 ¥7000 / $1000），且明确禁止修改、转换、拆分（无法子集化打包）。因此只作风格参考，不作为内置字体。</p>
+      <p><strong>结论：</strong>内置默认用 <strong>缝合像素字体 12px（zh_hans，比例模式）</strong>，字形完整、OFL 1.1 可商用可子集化；方舟像素字体作为备选。</p>
+    </div>
+  </div>
+
+  <div class="footnote">
+    说明：像素字体在 12px 的整数倍（12 / 24 / 36 / 48px）下渲染最清晰；非整数倍（如 14、18、20px）会出现笔画粗细不均。因此选像素字体时字号选项建议吸附到 12 的倍数，切到其他字体再恢复 14–48px 连续可调。<br>
+    字体文件来自各项目 GitHub Release（2026.11.10 版），仅作选型预览使用；正式打包时需附 OFL 许可证文本。
+  </div>
+</body>
+</html>

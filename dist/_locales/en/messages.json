@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "TabScribe · Tab Audio to Text",
+    "description": "Extension name shown in the browser and the store listing."
+  },
+  "extensionDescription": {
+    "message": "Turn the audio of one browser tab into live text, locally in your browser or via your cloud API. Sound keeps playing; mute the tab with one click while transcription continues.",
+    "description": "Short description shown in the browser and the store listing."
+  }
+}

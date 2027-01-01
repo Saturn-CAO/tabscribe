@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    {
+      "id": "local.sensevoice",
+      "kind": "local",
+      "name": "SenseVoice-Small",
+      "engine": "sherpa-onnx-sensevoice-wasm",
+      "streaming": "quasi",
+      "languages": ["auto", "zh", "en", "ja", "ko", "yue"],
+      "recommended": true,
+      "big": false,
+      "needsWebGPU": false,
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/FunAudioLLM/SenseVoice/blob/main/LICENSE",
+      "version": "v1",
+      "sizeBytes": 239549735,
+      "minMemoryMB": 2048,
+      "description": "SenseVoice-Small 多语言离线模型，自带标点与数字规范化，中文效果最好；CPU 准流式（Silero VAD 切句 + 滑窗预览）。",
+      "files": [
+        {
+          "path": "model.int8.onnx",
+          "enginePath": "/sense-voice.onnx",
+          "size": 239233841,
+          "sha256": "",
+          "urls": [
+            "https://hf-mirror.com/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/model.int8.onnx",
+            "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/model.int8.onnx"
+          ]
+        },
+        {
+          "path": "tokens.txt",
+          "enginePath": "/tokens.txt",
+          "size": 315894,
+          "sha256": "",
+          "urls": [
+            "https://hf-mirror.com/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/tokens.txt",
+            "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/tokens.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local.paraformer-zh-small",
+      "kind": "local",
+      "name": "Paraformer-zh-small",
+      "engine": "sherpa-onnx-paraformer-wasm",
+      "streaming": "quasi",
+      "languages": ["auto", "zh"],
+      "recommended": false,
+      "big": false,
+      "needsWebGPU": false,
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/modelscope/FunASR/blob/main/LICENSE",
+      "version": "v1",
+      "sizeBytes": 81904027,
+      "minMemoryMB": 1536,
+      "description": "中文轻量 Paraformer 小模型，体积小、速度快，适合纯中文直播与视频；输出以汉字为主（标点较少）。",
+      "files": [
+        {
+          "path": "model.int8.onnx",
+          "enginePath": "/paraformer.onnx",
+          "size": 81828675,
+          "sha256": "",
+          "urls": [
+            "https://hf-mirror.com/csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09/resolve/main/model.int8.onnx",
+            "https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09/resolve/main/model.int8.onnx"
+          ]
+        },
+        {
+          "path": "tokens.txt",
+          "enginePath": "/tokens.txt",
+          "size": 75352,
+          "sha256": "",
+          "urls": [
+            "https://hf-mirror.com/csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09/resolve/main/tokens.txt",
+            "https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09/resolve/main/tokens.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local.whisper-tiny",
+      "kind": "local",
+      "name": "Whisper-tiny",
+      "engine": "sherpa-onnx-whisper-wasm",
+      "streaming": "quasi",
+      "languages": ["auto", "zh", "en", "ja", "ko", "yue"],
+      "recommended": false,
+      "big": false,
+      "needsWebGPU": false,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "version": "v1",
+      "sizeBytes": 103609903,
+      "minMemoryMB": 1536,
+      "description": "OpenAI Whisper tiny 多语言离线模型，中英混合与英文场景表现稳定，体积适中。",
+      "files": [
+        {
+          "path": "tiny-encoder.int8.onnx",
+          "enginePath": "/whisper-encoder.onnx",
+          "size": 12937772,
+          "sha256": "",
+          "urls": [
+            "https://hf-mirror.com/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-encoder.int8.onnx",
+            "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-encoder.int8.onnx"
+          ]
+        },
+        {
+          "path": "tiny-decoder.int8.onnx",
+          "enginePath": "/whisper-decoder.onnx",
+          "size": 89855401,
+          "sha256": "",
+          "urls": [
+            "https://hf-mirror.com/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-decoder.int8.onnx",
+            "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-decoder.int8.onnx"
+          ]
+        },
+        {
+          "path": "tiny-tokens.txt",
+          "enginePath": "/tokens.txt",
+          "size": 816730,
+          "sha256": "",
+          "urls": [
+            "https://hf-mirror.com/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-tokens.txt",
+            "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-tokens.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local.whisper-base",
+      "kind": "local",
+      "name": "Whisper-base",
+      "engine": "sherpa-onnx-whisper-wasm",
+      "streaming": "quasi",
+      "languages": ["auto", "zh", "en", "ja", "ko", "yue"],
+      "recommended": false,
+      "big": false,
+      "needsWebGPU": false,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "version": "v1",
+      "sizeBytes": 160609290,
+      "minMemoryMB": 2048,
+      "description": "Whisper base 多语言离线模型，比 tiny 更大、识别更稳，也更占内存与解码时间。",
+      "files": [
+        {
+          "path": "base-encoder.int8.onnx",
+          "enginePath": "/whisper-encoder.onnx",
+          "size": 29120534,
+          "sha256": "",
+          "urls": [
+            "https://hf-mirror.com/csukuangfj/sherpa-onnx-whisper-base/resolve/main/base-encoder.int8.onnx",
+            "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/main/base-encoder.int8.onnx"
+          ]
+        },
+        {
+          "path": "base-decoder.int8.onnx",
+          "enginePath": "/whisper-decoder.onnx",
+          "size": 130672026,
+          "sha256": "",
+          "urls": [
+            "https://hf-mirror.com/csukuangfj/sherpa-onnx-whisper-base/resolve/main/base-decoder.int8.onnx",
+            "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/main/base-decoder.int8.onnx"
+          ]
+        },
+        {
+          "path": "base-tokens.txt",
+          "enginePath": "/tokens.txt",
+          "size": 816730,
+          "sha256": "",
+          "urls": [
+            "https://hf-mirror.com/csukuangfj/sherpa-onnx-whisper-base/resolve/main/base-tokens.txt",
+            "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/main/base-tokens.txt"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "tabscribe",
+  "private": true,
+  "version": "0.1.1",
+  "description": "TabScribe · 浏览器标签页语音转文字扩展（MV3）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:main && npm run build:worker && node scripts/copy-static.mjs && node scripts/gen-wasm-glue.mjs",
+    "build:main": "vite build",
+    "build:worker": "vite build --config vite.worker.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "e2e": "node tests/e2e.mjs",
+    "test:engine": "node tests/engine-check.mjs zh",
+    "test:mode": "node tests/mode-check.mjs",
+    "test:ui": "node tests/ui-pages.mjs",
+    "test": "npm run typecheck && npm run test:ui && npm run test:engine && npm run test:mode && npm run test:cloud && npm run test:summary && npm run e2e",
+    "gen:wasm": "node scripts/gen-wasm-glue.mjs",
+    "test:cloud": "node tests/cloud-check.mjs",
+    "test:summary": "node tests/summary-check.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  }
+}

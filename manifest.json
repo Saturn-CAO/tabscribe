@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "short_name": "TabScribe",
+  "default_locale": "zh_CN",
+  "version": "0.1.1",
+  "description": "__MSG_extensionDescription__",
+  "minimum_chrome_version": "138",
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "offscreen",
+    "sidePanel",
+    "storage",
+    "downloads",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://hf-mirror.com/*",
+    "https://huggingface.co/*",
+    "https://modelscope.cn/*",
+    "https://api.groq.com/*",
+    "https://api.siliconflow.cn/*",
+    "https://text.pollinations.ai/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "TabScribe：打开当前标签页的转写侧边栏",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/index.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ]
+}
